@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>AlgebraCore</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/favicon-pato.png" type="image/png">
+</head>
+<body>
+
+    <h1>AlgebraCore</h1>
+
+    <h3>Operações Principais</h3>
+    <input type="number" id="n1">
+    <select id="op">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="number" id="n2">
+    <button onclick="calcBasico()">=</button>
+    <span id="resBasico"></span>
+
+    <br><br>
+
+    <h3>Equação de 1º Grau (ax + b = 0)</h3>
+    a: <input type="number" id="a1" style="width:60px"> 
+    b: <input type="number" id="b1" style="width:60px">
+    <button onclick="resolver1Grau()">Resolver</button>
+    <span id="res1"></span>
+
+    <br><br>
+
+    <h3>Equação de 2º Grau (ax² + bx + c = 0)</h3>
+    a: <input type="number" id="a2" style="width:60px"> 
+    b: <input type="number" id="b2" style="width:60px"> 
+    c: <input type="number" id="c2" style="width:60px">
+    <button onclick="resolver2Grau()">Resolver</button>
+    <div id="res2"></div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
