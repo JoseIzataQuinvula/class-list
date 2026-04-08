@@ -2,50 +2,65 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>AlgebraCore v1.0.0</title>
+    <title>ClassList v1.0.0</title>
+    <link rel="icon" href="assets/img/favicon-pato.png" type="image/png">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <h1>AlgebraCore 1.0.0</h1>
+    <h1>ClassList 1.0.0</h1>
 
-    <div class="menu">
-        <button onclick="trocar('operacoes')">Operações Principais</button>
-        <button onclick="trocar('grau1')">Equação 1º Grau</button>
-        <button onclick="trocar('grau2')">Equação 2º Grau</button>
+    <div id="passo1" class="container">
+        <h3>Configuração</h3>
+        <input type="number" id="qtdTotal" placeholder="Qtd de alunos" min="1">
+        <button onclick="iniciar()" class="btn-principal">Iniciar</button>
     </div>
 
-    <hr>
-
-    <div id="operacoes" class="tela">
-        <h3>Operações Principais</h3>
-        <input type="number" id="n1" placeholder="N1">
-        <select id="op">
-            <option>+</option><option>-</option><option>*</option><option>/</option>
-        </select>
-        <input type="number" id="n2" placeholder="N2">
-        <button onclick="calcBasico()" class="btn-calc">Calcular</button>
-        <button onclick="limpar('histBasico')" class="btn-limpar">Limpar Histórico</button>
-        <div id="histBasico" class="historico-container"></div>
+    <div id="passo2" class="container" style="display:none;">
+        <h3 id="contadorTitulo">Aluno 1</h3>
+        <div class="form-linha">
+            <input type="text" id="nome" placeholder="Nome" autocomplete="off">
+            <input type="text" id="sobrenome" placeholder="Sobrenome" autocomplete="off">
+            <input type="date" id="dataNasc">
+        </div>
+        <div class="form-linha">
+            <select id="classe">
+                <option value="">Classe</option>
+                <option value="10ª">10ª Classe</option>
+                <option value="11ª">11ª Classe</option>
+                <option value="12ª">12ª Classe</option>
+                <option value="13ª">13ª Classe</option>
+            </select>
+            <select id="periodo">
+                <option value="">Período</option>
+                <option value="Manhã">Manhã</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noite">Noite</option>
+            </select>
+            <select id="genero">
+                <option value="">Gênero</option>
+                <option value="M">Masculino</option>
+                <option value="F">Feminino</option>
+            </select>
+        </div>
+        <button onclick="proximo()" class="btn-principal">Salvar Aluno</button>
     </div>
 
-    <div id="grau1" class="tela" style="display:none;">
-        <h3>Equação 1º Grau (ax + b = 0)</h3>
-        <span>a:</span> <input type="number" id="a1">
-        <span>b:</span> <input type="number" id="b1">
-        <button onclick="resolver1()" class="btn-calc">Resolver</button>
-        <button onclick="limpar('hist1')" class="btn-limpar">Limpar Histórico</button>
-        <div id="hist1" class="historico-container"></div>
-    </div>
-
-    <div id="grau2" class="tela" style="display:none;">
-        <h3>Equação 2º Grau (ax² + bx + c = 0)</h3>
-        <span>a:</span> <input type="number" id="a2">
-        <span>b:</span> <input type="number" id="b2">
-        <span>c:</span> <input type="number" id="c2">
-        <button onclick="resolver2()" class="btn-calc">Calcular Raízes</button>
-        <button onclick="limpar('hist2')" class="btn-limpar">Limpar Histórico</button>
-        <div id="hist2" class="historico-container"></div>
+    <div id="passo3" class="container" style="display:none;">
+        <h3>Alunos Cadastrados</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome Completo</th>
+                    <th>Data Nasc.</th>
+                    <th>Classe</th>
+                    <th>Período</th>
+                    <th>Gênero</th>
+                </tr>
+            </thead>
+            <tbody id="corpoTabela"></tbody>
+        </table>
+        <button onclick="resetar()" class="btn-perigo">Limpar Tudo</button>
     </div>
 
     <script src="assets/js/script.js"></script>

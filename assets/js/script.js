@@ -1,109 +1,93 @@
-// Carregar dados assim que a página abrir
-window.onload = function() {
-    const ultimaTela = localStorage.getItem('telaAtiva') || 'operacoes';
-    trocar(ultimaTela);
+let lista = JSON.parse(localStorage.getItem('classlist_data')) || [];
+let meta = localStorage.getItem('classlist_meta') || 0;
 
-    // Recuperar históricos salvos
-    ['histBasico', 'hist1', 'hist2'].forEach(id => {
-        const salvo = localStorage.getItem(id);
-        if (salvo) document.getElementById(id).innerHTML = salvo;
-    });
+window.onload = function() {
+    document.getElementById('nome').addEventListener('input', filtrarEntrada);
+    document.getElementById('sobrenome').addEventListener('input', filtrarEntrada);
+
+    if (meta > 0) {
+        if (lista.length >= meta) {
+            mostrar('passo3');
+            renderizar();
+        } else {
+            mostrar('passo2');
+            atualizarHeader();
+        }
+    }
 };
 
-function trocar(id) {
-    document.querySelectorAll('.tela').forEach(t => t.style.display = 'none');
+function filtrarEntrada(e) {
+    e.target.value = e.target.value.replace(/[0-9!@#$%^&*()_+={}\[\]:;"'<>,.?\/\\|`~]/g, '');
+}
+
+function mostrar(id) {
+    document.querySelectorAll('.container').forEach(c => c.style.display = 'none');
     document.getElementById(id).style.display = 'block';
-    localStorage.setItem('telaAtiva', id); // Salva a aba atual
 }
 
-function limpar(id) {
-    document.getElementById(id).innerHTML = "";
-    localStorage.removeItem(id); // Apaga do histórico permanente
+function iniciar() {
+    const q = parseInt(document.getElementById('qtdTotal').value);
+    if (isNaN(q) || q <= 0) return;
+    meta = q;
+    localStorage.setItem('classlist_meta', meta);
+    mostrar('passo2');
+    atualizarHeader();
 }
 
-function adicionarCard(containerId, msg, ehErro = false) {
-    const container = document.getElementById(containerId);
-    const card = document.createElement('div');
-    card.className = ehErro ? 'card erro' : 'card';
-    card.innerText = msg;
-    container.prepend(card);
-    
-    // Salva o estado atual do HTML do histórico
-    localStorage.setItem(containerId, container.innerHTML);
-}
+function proximo() {
+    let nome = document.getElementById('nome').value.trim();
+    let sobrenome = document.getElementById('sobrenome').value.trim();
+    let data = document.getElementById('dataNasc').value;
+    let classe = document.getElementById('classe').value;
+    let periodo = document.getElementById('periodo').value;
+    let genero = document.getElementById('genero').value;
 
-// 1. Operações
-function calcBasico() {
-    const v1 = document.getElementById('n1').value;
-    const v2 = document.getElementById('n2').value;
-    const op = document.getElementById('op').value;
-
-    if (v1 === "" || v2 === "") {
-        adicionarCard('histBasico', "Erro: Preencha todos os campos.", true);
+    if (!nome || !sobrenome || !data || !classe || !periodo || !genero) {
+        alert("Preencha todos os campos.");
         return;
     }
 
-    const n1 = parseFloat(v1);
-    const n2 = parseFloat(v2);
-    let r;
+    lista.push({
+        nomeCompleto: `${nome} ${sobrenome}`,
+        nasc: data,
+        classe: classe,
+        periodo: periodo,
+        genero: genero
+    });
 
-    if (op === '/' && n2 === 0) {
-        adicionarCard('histBasico', `${n1} / 0 = Erro: Divisão por zero`, true);
-        return;
-    }
+    localStorage.setItem('classlist_data', JSON.stringify(lista));
 
-    if (op === '+') r = n1 + n2;
-    if (op === '-') r = n1 - n2;
-    if (op === '*') r = n1 * n2;
-    if (op === '/') r = n1 / n2;
-
-    adicionarCard('histBasico', `${n1} ${op} ${n2} = ${r}`);
-}
-
-// 2. 1º Grau
-function resolver1() {
-    const va = document.getElementById('a1').value;
-    const vb = document.getElementById('b1').value;
-    if (va === "" || vb === "") {
-        adicionarCard('hist1', "Erro: Insira valores de a e b.", true);
-        return;
-    }
-    const a = parseFloat(va);
-    const b = parseFloat(vb);
-
-    if (a === 0) {
-        adicionarCard('hist1', `0x + ${b} = 0 | Erro: 'a' não pode ser 0`, true);
+    if (lista.length < meta) {
+        document.querySelectorAll('#passo2 input, #passo2 select').forEach(i => i.value = "");
+        atualizarHeader();
     } else {
-        adicionarCard('hist1', `${a}x + ${b} = 0 | x = ${(-b / a).toFixed(2)}`);
+        mostrar('passo3');
+        renderizar();
     }
 }
 
-// 3. 2º Grau
-function resolver2() {
-    const va = document.getElementById('a2').value;
-    const vb = document.getElementById('b2').value;
-    const vc = document.getElementById('c2').value;
+function renderizar() {
+    const corpo = document.getElementById('corpoTabela');
+    corpo.innerHTML = "";
+    lista.forEach(a => {
+        const linha = `<tr>
+            <td>${a.nomeCompleto}</td>
+            <td>${a.nasc}</td>
+            <td>${a.classe}</td>
+            <td>${a.periodo}</td>
+            <td>${a.genero}</td>
+        </tr>`;
+        corpo.innerHTML += linha;
+    });
+}
 
-    if (va === "" || vb === "" || vc === "") {
-        adicionarCard('hist2', "Erro: Preencha a, b e c.", true);
-        return;
-    }
+function atualizarHeader() {
+    document.getElementById('contadorTitulo').innerText = `Aluno ${lista.length + 1} de ${meta}`;
+}
 
-    const a = parseFloat(va);
-    const b = parseFloat(vb);
-    const c = parseFloat(vc);
-
-    if (a === 0) {
-        adicionarCard('hist2', "Erro: 'a' não pode ser zero em equações de 2º grau.", true);
-        return;
-    }
-
-    const delta = (b * b) - (4 * a * c);
-    if (delta < 0) {
-        adicionarCard('hist2', `Δ Negativo (${delta}) | Sem raízes reais.`, true);
-    } else {
-        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
-        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
-        adicionarCard('hist2', `${a}x² + ${b}x + ${c} = 0 | x1: ${x1.toFixed(2)} | x2: ${x2.toFixed(2)}`);
+function resetar() {
+    if (confirm("Resetar sistema?")) {
+        localStorage.clear();
+        location.reload();
     }
 }
