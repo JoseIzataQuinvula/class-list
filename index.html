@@ -2,42 +2,52 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>AlgebraCore</title>
+    <title>AlgebraCore v1.0.0</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" href="assets/img/favicon-pato.png" type="image/png">
 </head>
 <body>
 
-    <h1>AlgebraCore</h1>
+    <h1>AlgebraCore 1.0.0</h1>
 
-    <h3>Operações Principais</h3>
-    <input type="number" id="n1">
-    <select id="op">
-        <option value="+">+</option>
-        <option value="-">-</option>
-        <option value="*">*</option>
-        <option value="/">/</option>
-    </select>
-    <input type="number" id="n2">
-    <button onclick="calcBasico()">=</button>
-    <span id="resBasico"></span>
+    <div class="menu">
+        <button onclick="trocar('operacoes')">Operações Principais</button>
+        <button onclick="trocar('grau1')">Equação 1º Grau</button>
+        <button onclick="trocar('grau2')">Equação 2º Grau</button>
+    </div>
 
-    <br><br>
+    <hr>
 
-    <h3>Equação de 1º Grau (ax + b = 0)</h3>
-    a: <input type="number" id="a1" style="width:60px"> 
-    b: <input type="number" id="b1" style="width:60px">
-    <button onclick="resolver1Grau()">Resolver</button>
-    <span id="res1"></span>
+    <div id="operacoes" class="tela">
+        <h3>Principais Operações</h3>
+        <input type="number" id="n1">
+        <select id="op">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <input type="number" id="n2">
+        <button onclick="calcBasico()">=</button>
+        <ul id="histBasico" class="historico"></ul>
+    </div>
 
-    <br><br>
+    <div id="grau1" class="tela" style="display:none;">
+        <h3>Equação do 1º Grau (ax + b = 0)</h3>
+        a: <input type="number" id="a1" style="width:50px">
+        b: <input type="number" id="b1" style="width:50px">
+        <button onclick="resolver1()">Resolver</button>
+        <ul id="hist1" class="historico"></ul>
+    </div>
 
-    <h3>Equação de 2º Grau (ax² + bx + c = 0)</h3>
-    a: <input type="number" id="a2" style="width:60px"> 
-    b: <input type="number" id="b2" style="width:60px"> 
-    c: <input type="number" id="c2" style="width:60px">
-    <button onclick="resolver2Grau()">Resolver</button>
-    <div id="res2"></div>
+    <div id="grau2" class="tela" style="display:none;">
+        <h3>Equação do 2º Grau (ax² + bx + c = 0)</h3>
+        a: <input type="number" id="a2" style="width:50px">
+        b: <input type="number" id="b2" style="width:50px">
+        c: <input type="number" id="c2" style="width:50px">
+        <button onclick="resolver2()">Resolver</button>
+        <ul id="hist2" class="historico"></ul>
+    </div>
 
     <script src="assets/js/script.js"></script>
 </body>

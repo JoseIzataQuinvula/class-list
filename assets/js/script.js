@@ -1,49 +1,77 @@
+function trocar(id) {
+    // Esconde todas as telas
+    document.querySelectorAll('.tela').forEach(t => t.style.display = 'none');
+    // Mostra a selecionada
+    document.getElementById(id).style.display = 'block';
+}
+
+// 1. Operações
 function calcBasico() {
-    const n1 = parseFloat(document.getElementById('n1').value);
-    const n2 = parseFloat(document.getElementById('n2').value);
+    const v1 = document.getElementById('n1').value;
+    const v2 = document.getElementById('n2').value;
     const op = document.getElementById('op').value;
+    const lista = document.getElementById('histBasico');
+
+    if (v1 === "" || v2 === "") return;
+
+    const n1 = parseFloat(v1);
+    const n2 = parseFloat(v2);
     let r;
-    
-    if (isNaN(n1) || isNaN(n2)) return;
 
     if (op === '+') r = n1 + n2;
     else if (op === '-') r = n1 - n2;
     else if (op === '*') r = n1 * n2;
-    else if (op === '/') r = n2 !== 0 ? n1 / n2 : "Div/0";
-    
-    document.getElementById('resBasico').innerText = r;
+    else if (op === '/') r = n2 !== 0 ? n1 / n2 : "Erro: Div/0";
+
+    const li = document.createElement('li');
+    li.innerText = `${n1} ${op} ${n2} = ${r}`;
+    lista.prepend(li);
 }
 
-function resolver1Grau() {
-    const a = parseFloat(document.getElementById('a1').value);
-    const b = parseFloat(document.getElementById('b1').value);
-    const display = document.getElementById('res1');
+// 2. 1º Grau
+function resolver1() {
+    const va = document.getElementById('a1').value;
+    const vb = document.getElementById('b1').value;
+    const lista = document.getElementById('hist1');
 
-    if (a === 0 || isNaN(a)) {
-        display.innerText = "Inválido";
-        return;
-    }
-    display.innerText = "x = " + (-b / a).toFixed(2);
-}
+    if (va === "" || vb === "") return;
+    const a = parseFloat(va);
+    const b = parseFloat(vb);
 
-function resolver2Grau() {
-    const a = parseFloat(document.getElementById('a2').value);
-    const b = parseFloat(document.getElementById('b2').value);
-    const c = parseFloat(document.getElementById('c2').value);
-    const display = document.getElementById('res2');
-
-    if (a === 0 || isNaN(a)) {
-        display.innerText = "Não é 2º grau";
-        return;
-    }
-
-    const delta = (b * b) - (4 * a * c);
-    
-    if (delta < 0) {
-        display.innerText = "Delta negativo: sem raízes reais";
+    const li = document.createElement('li');
+    if (a === 0) {
+        li.innerText = `Erro: ${a}x + ${b} = 0 (a não pode ser 0)`;
     } else {
-        let x1 = (-b + Math.sqrt(delta)) / (2 * a);
-        let x2 = (-b - Math.sqrt(delta)) / (2 * a);
-        display.innerText = "x1: " + x1.toFixed(2) + " | x2: " + x2.toFixed(2);
+        let x = -b / a;
+        li.innerText = `${a}x + ${b} = 0 | x = ${x.toFixed(2)}`;
     }
+    lista.prepend(li);
+}
+
+// 3. 2º Grau
+function resolver2() {
+    const va = document.getElementById('a2').value;
+    const vb = document.getElementById('b2').value;
+    const vc = document.getElementById('c2').value;
+    const lista = document.getElementById('hist2');
+
+    if (va === "" || vb === "" || vc === "") return;
+    const a = parseFloat(va);
+    const b = parseFloat(vb);
+    const c = parseFloat(vc);
+    const li = document.createElement('li');
+
+    if (a === 0) {
+        li.innerText = "Erro: 'a' deve ser diferente de 0";
+    } else {
+        const d = (b * b) - (4 * a * c);
+        if (d < 0) {
+            li.innerText = `[a:${a} b:${b} c:${c}] -> Delta Negativo (${d})`;
+        } else {
+            const x1 = (-b + Math.sqrt(d)) / (2 * a);
+            const x2 = (-b - Math.sqrt(d)) / (2 * a);
+            li.innerText = `${a}x² + ${b}x + ${c} = 0 | x1: ${x1.toFixed(2)} | x2: ${x2.toFixed(2)}`;
+        }
+    }
+    lista.prepend(li);
 }
